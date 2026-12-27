@@ -1,0 +1,83 @@
+{
+  "targets": {
+    "swap": {}
+  },
+  "passes": [
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "dmrp:post/challenger/sheriff/drunk",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "minecraft:main",
+          "bilinear": true
+        }
+      ],
+      "output": "swap",
+      "uniforms": {
+        "DrunkConfig": [
+          {
+            "name": "WobblePixels",
+            "type": "float",
+            "value": 10.0
+          },
+          {
+            "name": "DoubleVisionPixels",
+            "type": "float",
+            "value": 5.0
+          },
+          {
+            "name": "ChromaticPixels",
+            "type": "float",
+            "value": 50.0
+          },
+          {
+            "name": "RadialBlurPixels",
+            "type": "float",
+            "value": 20.5
+          },
+          {
+            "name": "VignetteStrength",
+            "type": "float",
+            "value": 0.48
+          },
+          {
+            "name": "Desaturation",
+            "type": "float",
+            "value": 0.25
+          },
+          {
+            "name": "ContrastReduction",
+            "type": "float",
+            "value": -0.12
+          },
+          {
+            "name": "Zoom",
+            "type": "float",
+            "value": 1.04
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "swap"
+        }
+      ],
+      "output": "minecraft:main",
+      "uniforms": {
+        "BlitConfig": [
+          {
+            "name": "ColorModulate",
+            "type": "vec4",
+            "value": [1.0, 1.0, 1.0, 1.0]
+          }
+        ]
+      }
+    }
+  ]
+}
