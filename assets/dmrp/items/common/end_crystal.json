@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dmrp:item/common/nether_star"
+    "model": "dmrp:item/common/end_crystal"
   }
 }

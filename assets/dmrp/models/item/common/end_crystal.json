@@ -1,6 +1,6 @@
 {
 	"parent": "dmrp:item/parent/gui_only",
 	"textures": {
-		"0": "dmrp:item/common/nether_star"
+		"0": "dmrp:item/common/end_crystal"
 	}
 }
